@@ -1,0 +1,15 @@
+services:
+  app:
+    image: ${GATE_IMAGE:?set the exact repository at digest}
+    platform: linux/amd64
+    user: "65532:65532"
+    ports:
+      - "127.0.0.1:18080:8080"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 64m
+    restart: unless-stopped

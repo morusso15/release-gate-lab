@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lab:release-gate:approval:v1",
+  "title": "Release gate approval v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "request_id", "target", "repository", "manifest_digest",
+    "platform", "sequence", "issued_at", "expires_at", "policy_revision"
+  ],
+  "properties": {
+    "schema_version": {"const": 1, "type": "integer"},
+    "request_id": {
+      "type": "string",
+      "pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "minLength": 36, "maxLength": 36
+    },
+    "target": {"type": "string", "minLength": 1},
+    "repository": {"type": "string", "minLength": 1},
+    "manifest_digest": {"$ref": "#/$defs/digest"},
+    "platform": {"const": "linux/amd64"},
+    "sequence": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807},
+    "issued_at": {"$ref": "#/$defs/utc"},
+    "expires_at": {"$ref": "#/$defs/utc"},
+    "policy_revision": {"$ref": "#/$defs/digest"}
+  },
+  "$defs": {
+    "digest": {
+      "type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "minLength": 71, "maxLength": 71
+    },
+    "utc": {
+      "type": "string", "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "minLength": 20, "maxLength": 20
+    }
+  }
+}

@@ -1,0 +1,10 @@
+version: 0.1
+log:
+  level: warn
+storage:
+  filesystem:
+    rootdirectory: /srv/release-gate-registry
+  delete:
+    enabled: false
+http:
+  addr: 127.0.0.1:5000

@@ -1,0 +1,11 @@
+{
+  "target": "lab/release-demo",
+  "repository": "127.0.0.1:5000/release-demo",
+  "docker_binary": "/usr/bin/docker",
+  "docker_host": "unix:///run/user/REPLACE_WITH_WORKER_UID/docker.sock",
+  "project": "releasegate",
+  "service": "app",
+  "health_url": "http://127.0.0.1:18080/healthz",
+  "health_timeout_ms": 10000,
+  "minimum_free_bytes": 3221225472
+}
